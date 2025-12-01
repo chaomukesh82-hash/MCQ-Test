@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQ Class Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .question { margin: 20px 0; }
+        input[type="text"] { width: 100%; padding: 10px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>MCQ Class Test - [Your Topic Here]</h1>
+    <p>Please enter your name and answer all questions. Submit within the given time.</p>
+    <form id="quizForm">
+        <div class="question">
+            <label for="name">Your Name/Email:</label><br>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="question">
+            <p>1. What is 2 + 2?</p>
+            <label><input type="radio" name="q1" value="3"> 3</label><br>
+            <label><input type="radio" name="q1" value="4"> 4</label><br>
+            <label><input type="radio" name="q1" value="5"> 5</label>
+        </div>
+        <div class="question">
+            <p>2. What is the capital of France?</p>
+            <label><input type="radio" name="q2" value="Berlin"> Berlin</label><br>
+            <label><input type="radio" name="q2" value="Paris"> Paris</label><br>
+            <label><input type="radio" name="q2" value="Madrid"> Madrid</label>
+        </div>
+        <!-- Add more questions here, like above -->
+        <button type="button" onclick="submitQuiz()">Submit Test</button>
+    </form>
+
+    <script>
+        function submitQuiz() {
+            let name = document.getElementById('name').value;
+            let q1 = document.querySelector('input[name="q1"]:checked')?.value;
+            let q2 = document.querySelector('input[name="q2"]:checked')?.value;
+            // Add more for extra questions
+
+            if (name && q1 && q2) {  // Check all fields
+                let answers = { name: name, q1: q1, q2: q2 };
+                sendToGoogleSheets(answers);
+            } else {
+                alert("Please fill your name and answer all questions!");
+            }
+        }
+
+        function sendToGoogleSheets(answers) {
+            const url = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';  // Replace with your script URL
+            fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(answers)
+            }).then(response => response.text())
+              .then(text => {
+                  if (text === "Success") {
+                      alert("Test submitted successfully!");
+                  } else {
+                      alert("Error submitting test. Try again.");
+                  }
+              }).catch(error => alert("Error: " + error));
+        }
+    </script>
+</body>
+</html>
